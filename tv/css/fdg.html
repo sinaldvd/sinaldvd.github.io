@@ -1,0 +1,55 @@
+<script>  
+const allowedDomains = [
+    "www..github.io",
+    ".github.io",
+    ".vercel.app",
+    ".vercel.app",
+    ".vercel.app",
+    ".vercel.app",
+    ".vercel.app",
+    ".vercel.app",
+    "www..vercel.app",
+    "www..vercel.app",
+    "www..vercel.app",
+    "www..vercel.app",
+    "www..vercel.app",
+    "www..vercel.app"
+];
+
+
+function extractHostname(url) {
+    const hostname = url.indexOf("://") > -1
+        ? url.split("/")[2].split(":")[0].split("?")[0]
+        : url.split("/")[0];
+
+    return hostname;
+}
+
+
+function isAllowedDomain(hostname) {
+    return allowedDomains.includes(hostname);
+}
+
+
+if (window.self !== window.top) {
+
+
+    const referrerHostname = extractHostname(document.referrer);
+
+
+    if (!isAllowedDomain(referrerHostname)) {
+        window.location.href = "https://google.com";
+    }
+
+} else {
+
+
+    window.location.replace("https://google.com");
+
+}
+
+document.oncontextmenu = document.body.oncontextmenu = function () {
+    return false;
+};
+</script>
+        
